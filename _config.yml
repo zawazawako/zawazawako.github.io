@@ -1,0 +1,10 @@
+title: "小澤 光太朗 | Kotaro Ozawa"
+description: "小澤 光太朗の個人ウェブサイト"
+lang: ja
+
+exclude:
+  - AGENTS.md
+  - DESIGN.md
+  - README.md
+  - information.md
+  - reference

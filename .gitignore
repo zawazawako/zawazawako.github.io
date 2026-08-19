@@ -1,5 +1,5 @@
 .agents/
 reference/
 
-AGENTS.md
-DESIGN.md
+*.md
+!README.md

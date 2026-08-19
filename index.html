@@ -1,0 +1,165 @@
+---
+layout: default
+---
+
+<div class="site-shell">
+  <aside class="site-sidebar" aria-label="サイト案内">
+    <nav aria-label="セクション">
+      <ul class="section-nav">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#keywords">Keywords</a></li>
+        <li><a href="#research-activity">Research Activity</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <nav class="external-links" aria-label="外部リンク">
+      <p class="sidebar-label">Links</p>
+      <ul>
+        {% for link in site.data.links %}
+          <li>
+            <a href="{{ link.url }}">{{ link.label }}</a>
+            {% if link.annotation %}<span class="link-annotation">{{ link.annotation }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="main-content" class="site-content">
+    <section id="profile" aria-labelledby="profile-heading">
+      <h1 id="profile-heading">
+        <span lang="ja">{{ site.data.profile.name.ja }}</span>
+        <span lang="en">{{ site.data.profile.name.en }}</span>
+      </h1>
+
+      <p>
+        {{ site.data.profile.affiliation.organization }}<br>
+        {{ site.data.profile.affiliation.detail }}<br>
+        {{ site.data.profile.affiliation.academic_stage }}
+      </p>
+
+      <ul class="specialty-list">
+        {% for specialty in site.data.profile.specialties %}
+          <li>{{ specialty.ja }} <span lang="en">({{ specialty.en }})</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="keywords" aria-labelledby="keywords-heading">
+      <h2 id="keywords-heading">Keywords</h2>
+
+      <div class="keyword-group">
+        <h3>Research</h3>
+        <ul class="keyword-list">
+          {% for keyword in site.data.keywords.research %}
+            <li>{{ keyword.ja }} <span lang="en">({{ keyword.en }})</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="keyword-group">
+        <h3>Works</h3>
+        <ul class="keyword-list">
+          {% for keyword in site.data.keywords.works %}
+            <li>{{ keyword }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="keyword-group">
+        <h3>Hobby</h3>
+        <ul class="keyword-list">
+          {% for keyword in site.data.keywords.hobby %}
+            <li>{{ keyword }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section id="research-activity" aria-labelledby="research-activity-heading">
+      <h2 id="research-activity-heading">Research Activity</h2>
+
+      {% assign research_activities = site.data.research_activity | sort: "start_date" | reverse %}
+      <ol class="research-list">
+        {% for activity in research_activities %}
+          <li>
+            <article>
+              <p class="activity-date"><time datetime="{{ activity.start_date }}">{{ activity.display_date }}</time></p>
+              <h3>{{ activity.title }}</h3>
+              <p class="activity-authors">{{ activity.authors | join: ", " }}</p>
+
+              <dl class="activity-details">
+                <div>
+                  <dt>Venue</dt>
+                  <dd>{{ activity.venue }}</dd>
+                </div>
+                {% if activity.location %}
+                  <div>
+                    <dt>Location</dt>
+                    <dd>{{ activity.location }}</dd>
+                  </div>
+                {% endif %}
+                {% if activity.category %}
+                  <div>
+                    <dt>Category</dt>
+                    <dd>{{ activity.category }}</dd>
+                  </div>
+                {% endif %}
+                <div>
+                  <dt>Presentation</dt>
+                  <dd>{{ activity.presentation }}</dd>
+                </div>
+                {% if activity.status %}
+                  <div>
+                    <dt>Status</dt>
+                    <dd>{{ activity.status }}</dd>
+                  </div>
+                {% endif %}
+              </dl>
+
+              {% if activity.links %}
+                <ul class="activity-links" aria-label="関連リンク">
+                  {% for link in activity.links %}
+                    <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section id="software" aria-labelledby="software-heading">
+      <h2 id="software-heading">Software</h2>
+      <p lang="en">Under construction</p>
+    </section>
+
+    <section id="background" aria-labelledby="background-heading">
+      <h2 id="background-heading">Background</h2>
+
+      {% assign background_items = site.data.background | sort: "start_date" %}
+      <ol class="background-list">
+        {% for item in background_items %}
+          <li data-kind="{{ item.kind }}">
+            <p><time datetime="{{ item.start_date }}">{{ item.display_date }}</time> · {{ item.label }}</p>
+            <h3>{{ item.organization }}</h3>
+            <p>{{ item.detail }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>{{ site.data.profile.contact.email_display }}</p>
+    </section>
+
+    <footer class="site-footer">
+      <small>© {{ site.time | date: "%Y" }} {{ site.data.profile.name.en }}</small>
+    </footer>
+  </main>
+</div>

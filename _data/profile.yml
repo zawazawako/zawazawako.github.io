@@ -1,0 +1,19 @@
+name:
+  ja: "小澤 光太朗"
+  en: "Kotaro Ozawa"
+
+affiliation:
+  organization: "京都大学大学院 工学研究科"
+  detail: "電気電子デジタル理工学専攻 時空間センシング分野（吉井研）"
+  academic_stage: "修士1年"
+
+specialties:
+  - ja: "音響信号処理"
+    en: "Acoustic Signal Processing"
+  - ja: "デジタル信号処理"
+    en: "Digital Signal Processing"
+  - ja: "統計的機械学習"
+    en: "Statistical Machine Learning"
+
+contact:
+  email_display: "ozawa.kotaro.26d★st.kyoto-u.ac.jp（★→@）"

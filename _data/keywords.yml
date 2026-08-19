@@ -1,0 +1,27 @@
+research:
+  - ja: "室内音響"
+    en: "Room Acoustics"
+  - ja: "没入音響"
+    en: "Immersive Audio"
+  - ja: "音源定位"
+    en: "Source Localization"
+  - ja: "物理音響シミュレーション"
+    en: "Physical Acoustic Simulation"
+  - ja: "マイクロホンアレイ"
+    en: "Microphone Array"
+  - ja: "統計的生成モデル"
+    en: "Statistical Generative Model"
+
+works:
+  - "リアルタイムオーディオ処理"
+  - "VST3"
+  - "採譜"
+
+hobby:
+  - "作曲・楽器演奏"
+  - "キーボード・シンセサイザー"
+  - "エレクトロニカ・IDM"
+  - "クロスバイク"
+  - "ポケモン"
+  - "スプラトゥーン"
+  - "Radiohead"
