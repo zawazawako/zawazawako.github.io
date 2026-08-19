@@ -4,8 +4,28 @@ layout: default
 
 <div class="site-shell">
   <aside class="site-sidebar" aria-label="サイト案内">
-    <p class="sidebar-label">Index</p>
-    <nav aria-label="セクション">
+    <header id="profile" class="sidebar-profile">
+      <h1 id="profile-heading">
+        <span lang="ja">{{ site.data.profile.name.ja }}</span>
+        <span lang="en">{{ site.data.profile.name.en }}</span>
+      </h1>
+
+      <p class="profile-affiliation">
+        {{ site.data.profile.affiliation.organization }}<br>
+        {{ site.data.profile.affiliation.program }}<br>
+        <a class="affiliation-link" href="{{ site.data.profile.affiliation.laboratory.url }}">{{ site.data.profile.affiliation.laboratory.label }}</a><br>
+        {{ site.data.profile.affiliation.academic_stage }}
+      </p>
+
+      <ul class="specialty-list" aria-label="専門分野">
+        {% for specialty in site.data.profile.specialties %}
+          <li>{{ specialty.ja }}</li>
+        {% endfor %}
+      </ul>
+    </header>
+
+    <nav class="section-navigation" aria-label="セクション">
+      <p class="sidebar-label">Index</p>
       <ul class="section-nav">
         <li><a href="#profile">Profile</a></li>
         <li><a href="#keywords">Keywords</a></li>
@@ -30,26 +50,6 @@ layout: default
   </aside>
 
   <main id="main-content" class="site-content">
-    <section id="profile" aria-labelledby="profile-heading">
-      <h1 id="profile-heading">
-        <span lang="ja">{{ site.data.profile.name.ja }}</span>
-        <span lang="en">{{ site.data.profile.name.en }}</span>
-      </h1>
-
-      <p class="profile-affiliation">
-        {{ site.data.profile.affiliation.organization }}<br>
-        {{ site.data.profile.affiliation.program }}<br>
-        <a class="affiliation-link" href="{{ site.data.profile.affiliation.laboratory.url }}">{{ site.data.profile.affiliation.laboratory.label }}</a><br>
-        {{ site.data.profile.affiliation.academic_stage }}
-      </p>
-
-      <ul class="specialty-list">
-        {% for specialty in site.data.profile.specialties %}
-          <li>{{ specialty.ja }}</li>
-        {% endfor %}
-      </ul>
-    </section>
-
     <section id="keywords" aria-labelledby="keywords-heading">
       <h2 id="keywords-heading">Keywords</h2>
 
