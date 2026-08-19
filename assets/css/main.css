@@ -172,7 +172,7 @@ h3 {
 }
 
 h1 {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
   font-size: 1.75rem;
   font-weight: 650;
   letter-spacing: 0.01em;
@@ -205,20 +205,39 @@ h3 {
 }
 
 .profile-affiliation {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-2);
   color: var(--color-muted);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.profile-stage {
+  margin-bottom: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.profile-detail-label {
+  margin-bottom: var(--space-1);
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
 }
 
 .specialty-list {
-  display: grid;
-  gap: var(--space-1);
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
+  line-height: 1.8;
 }
 
-.specialty-list li::before {
-  content: "—";
-  margin-right: var(--space-2);
+.specialty-list li {
+  display: inline;
+  white-space: nowrap;
+}
+
+.specialty-list li:not(:last-child)::after {
+  content: " /";
+  margin-right: var(--space-1);
   color: var(--color-muted);
 }
 

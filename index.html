@@ -13,15 +13,19 @@ layout: default
       <p class="profile-affiliation">
         {{ site.data.profile.affiliation.organization }}<br>
         {{ site.data.profile.affiliation.program }}<br>
-        <a class="affiliation-link" href="{{ site.data.profile.affiliation.laboratory.url }}">{{ site.data.profile.affiliation.laboratory.label }}</a><br>
-        {{ site.data.profile.affiliation.academic_stage }}
+        <a class="affiliation-link" href="{{ site.data.profile.affiliation.laboratory.url }}">{{ site.data.profile.affiliation.laboratory.label }}</a>
       </p>
 
-      <ul class="specialty-list" aria-label="専門分野">
-        {% for specialty in site.data.profile.specialties %}
-          <li>{{ specialty.ja }}</li>
-        {% endfor %}
-      </ul>
+      <p class="profile-stage">{{ site.data.profile.affiliation.academic_stage }}</p>
+
+      <div class="profile-specialties">
+        <p class="profile-detail-label">専門分野</p>
+        <ul class="specialty-list">
+          {% for specialty in site.data.profile.specialties %}
+            <li>{{ specialty.ja }}</li>
+          {% endfor %}
+        </ul>
+      </div>
     </header>
 
     <nav class="section-navigation" aria-label="セクション">
