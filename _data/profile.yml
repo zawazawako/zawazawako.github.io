@@ -4,7 +4,10 @@ name:
 
 affiliation:
   organization: "京都大学大学院 工学研究科"
-  detail: "電気電子デジタル理工学専攻 時空間センシング分野（吉井研）"
+  program: "電気電子デジタル理工学専攻"
+  laboratory:
+    label: "時空間センシング分野（吉井研）"
+    url: "https://sts.kuee.kyoto-u.ac.jp/ja/"
   academic_stage: "修士1年"
 
 specialties:
