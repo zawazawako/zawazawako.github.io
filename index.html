@@ -4,32 +4,34 @@ layout: default
 
 <div class="site-shell">
   <aside class="site-sidebar" aria-label="サイト案内">
-    <header id="profile" class="sidebar-profile">
-      <h1 id="profile-heading">
-        <span lang="ja">{{ site.data.profile.name.ja }}</span>
-        <span lang="en">{{ site.data.profile.name.en }}</span>
-      </h1>
+    <div class="sidebar-identity">
+      <header id="profile" class="sidebar-profile">
+        <h1 id="profile-heading">
+          <span lang="ja">{{ site.data.profile.name.ja }}</span>
+          <span lang="en">{{ site.data.profile.name.en }}</span>
+        </h1>
 
-      <p class="profile-affiliation">
-        {{ site.data.profile.affiliation.organization }}<br>
-        {{ site.data.profile.affiliation.program }}<br>
-        <a class="affiliation-link" href="{{ site.data.profile.affiliation.laboratory.url }}">{{ site.data.profile.affiliation.laboratory.label }}</a>
-      </p>
+        <p class="profile-affiliation">
+          {{ site.data.profile.affiliation.organization }}<br>
+          {{ site.data.profile.affiliation.program }}<br>
+          <a class="affiliation-link" href="{{ site.data.profile.affiliation.laboratory.url }}">{{ site.data.profile.affiliation.laboratory.label }}</a>
+        </p>
 
-      <p class="profile-stage">{{ site.data.profile.affiliation.academic_stage }}</p>
+        <p class="profile-stage">{{ site.data.profile.affiliation.academic_stage }}</p>
+      </header>
 
-      <div class="profile-specialties">
-        <p class="profile-detail-label">専門分野</p>
+      <section class="sidebar-block profile-specialties" aria-labelledby="specialties-heading">
+        <h2 id="specialties-heading" class="sidebar-label">専門分野</h2>
         <ul class="specialty-list">
           {% for specialty in site.data.profile.specialties %}
             <li>{{ specialty.ja }}</li>
           {% endfor %}
         </ul>
-      </div>
-    </header>
+      </section>
+    </div>
 
-    <nav class="section-navigation" aria-label="セクション">
-      <p class="sidebar-label">Index</p>
+    <nav class="sidebar-block section-navigation" aria-label="セクション">
+      <h2 class="sidebar-label">Index</h2>
       <ul class="section-nav">
         <li><a href="#profile">Profile</a></li>
         <li><a href="#keywords">Keywords</a></li>
@@ -40,8 +42,8 @@ layout: default
       </ul>
     </nav>
 
-    <nav class="external-links" aria-label="外部リンク">
-      <p class="sidebar-label">Links</p>
+    <nav class="sidebar-block external-links" aria-label="外部リンク">
+      <h2 class="sidebar-label">Links</h2>
       <ul>
         {% for link in site.data.links %}
           <li>
@@ -140,7 +142,9 @@ layout: default
           <li data-kind="{{ item.kind }}">
             <p class="background-meta"><time datetime="{{ item.start_date }}">{{ item.display_date }}</time></p>
             <p class="background-content">
-              <strong>{{ item.organization }}</strong>
+              <strong>
+                {{ item.organization }}{% if item.unit %} {{ item.unit }}{% endif %}
+              </strong>
               <span class="background-role">{{ item.detail }}</span>
             </p>
           </li>
