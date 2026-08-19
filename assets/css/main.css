@@ -250,9 +250,13 @@ h3 {
   border-top: 1px solid var(--color-rule);
 }
 
-.research-list > li,
-.background-list > li {
+.research-list > li {
   padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.background-list > li {
+  padding-block: var(--space-4);
   border-bottom: 1px solid var(--color-rule);
 }
 
@@ -263,9 +267,9 @@ h3 {
 
 .activity-date,
 .activity-authors,
-.activity-details,
+.activity-summary,
 .background-meta,
-.background-detail {
+.background-role {
   color: var(--color-muted);
 }
 
@@ -285,55 +289,47 @@ h3 {
 }
 
 .activity-authors {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
-.activity-details {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-  font-size: 0.8125rem;
-}
-
-.activity-details div {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: var(--space-2);
-}
-
-.activity-details dt {
-  color: var(--color-text);
-  font-weight: 550;
-}
-
-.activity-details dd {
-  margin: 0;
+.activity-summary {
+  margin-bottom: 0;
+  font-size: 0.875rem;
   overflow-wrap: anywhere;
+}
+
+.activity-venue {
+  color: var(--color-text);
 }
 
 .activity-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   font-size: 0.8125rem;
 }
 
-.background-list h3 {
+.background-meta {
   margin-bottom: var(--space-1);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.background-content {
+  margin-bottom: 0;
+  font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
-.background-meta,
-.background-detail {
-  margin-bottom: var(--space-2);
-  font-size: 0.8125rem;
+.background-content strong {
+  font-weight: 600;
 }
 
-.background-detail {
-  margin-bottom: 0;
+.background-role {
+  margin-left: var(--space-2);
 }
 
 .site-footer {
@@ -365,12 +361,7 @@ h3 {
     column-gap: var(--space-6);
   }
 
-  .background-meta {
-    grid-row: 1 / span 2;
-  }
-
-  .background-list h3,
-  .background-detail {
+  .background-content {
     grid-column: 2;
   }
 }
@@ -409,7 +400,4 @@ h3 {
     gap: var(--space-2);
   }
 
-  .activity-details div {
-    grid-template-columns: 4rem minmax(0, 1fr);
-  }
 }

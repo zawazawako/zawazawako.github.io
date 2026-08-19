@@ -85,7 +85,7 @@ layout: default
       <h2 id="research-activity-heading">Research Activity</h2>
 
       {% assign research_activities = site.data.research_activity | sort: "start_date" | reverse %}
-      <ol class="research-list">
+      <ul class="research-list">
         {% for activity in research_activities %}
           <li>
             <article class="research-entry">
@@ -94,34 +94,19 @@ layout: default
                 <h3>{{ activity.title }}</h3>
                 <p class="activity-authors">{{ activity.authors | join: ", " }}</p>
 
-                <dl class="activity-details">
-                  <div>
-                    <dt>発表先</dt>
-                    <dd>{{ activity.venue }}</dd>
-                  </div>
-                  {% if activity.location %}
-                    <div>
-                      <dt>開催地</dt>
-                      <dd>{{ activity.location }}</dd>
-                    </div>
+                <p class="activity-summary">
+                  <span class="activity-venue">{{ activity.display_venue | default: activity.venue }}</span>
+                  {% if activity.category or activity.presentation or activity.display_status %}
+                    <span aria-hidden="true"> — </span>
+                    {% if activity.category %}{{ activity.category }}{% endif %}
+                    {% if activity.category and activity.presentation %} / {% endif %}
+                    {% if activity.presentation %}{{ activity.presentation }}{% endif %}
+                    {% if activity.display_status %}
+                      {% if activity.category or activity.presentation %} / {% endif %}
+                      {{ activity.display_status }}
+                    {% endif %}
                   {% endif %}
-                  {% if activity.category %}
-                    <div>
-                      <dt>区分</dt>
-                      <dd>{{ activity.category }}</dd>
-                    </div>
-                  {% endif %}
-                  <div>
-                    <dt>発表形式</dt>
-                    <dd>{{ activity.presentation }}</dd>
-                  </div>
-                  {% if activity.status %}
-                    <div>
-                      <dt>状況</dt>
-                      <dd>{{ activity.status }}</dd>
-                    </div>
-                  {% endif %}
-                </dl>
+                </p>
 
                 {% if activity.links %}
                   <ul class="activity-links" aria-label="関連リンク">
@@ -134,7 +119,7 @@ layout: default
             </article>
           </li>
         {% endfor %}
-      </ol>
+      </ul>
     </section>
 
     <section id="software" aria-labelledby="software-heading">
@@ -146,15 +131,17 @@ layout: default
       <h2 id="background-heading">Background</h2>
 
       {% assign background_items = site.data.background | sort: "start_date" %}
-      <ol class="background-list">
+      <ul class="background-list">
         {% for item in background_items %}
           <li data-kind="{{ item.kind }}">
-            <p class="background-meta"><time datetime="{{ item.start_date }}">{{ item.display_date }}</time> · {{ item.label }}</p>
-            <h3>{{ item.organization }}</h3>
-            <p class="background-detail">{{ item.detail }}</p>
+            <p class="background-meta"><time datetime="{{ item.start_date }}">{{ item.display_date }}</time></p>
+            <p class="background-content">
+              <strong>{{ item.organization }}</strong>
+              <span class="background-role">{{ item.detail }}</span>
+            </p>
           </li>
         {% endfor %}
-      </ol>
+      </ul>
     </section>
 
     <section id="contact" aria-labelledby="contact-heading">

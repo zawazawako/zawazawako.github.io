@@ -8,10 +8,12 @@
     - "Yosuke Ito"
     - "Kazuyoshi Yoshii"
   venue: "2026 Asia Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)"
+  display_venue: "APSIPA ASC 2026"
   location: "Courtyard by Marriott Bangkok Suvarnabhumi Airport, Bangkok, Thailand"
   category: "査読あり国際学会"
-  presentation: "口頭 / ポスター"
+  presentation: "口頭・ポスター"
   status: "採択済・発表予定"
+  display_status: "発表予定"
   links:
     - label: "Conference"
       url: "https://apsipa2026.org/index.html"
