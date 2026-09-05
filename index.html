@@ -48,6 +48,7 @@ layout: default
         {% for link in site.data.links %}
           <li>
             <a href="{{ link.url }}">{{ link.label }}</a>
+            {% if link.annotation_title %}<span class="link-annotation">{{ link.annotation_title }}</span>{% endif %}
             {% if link.annotation %}<span class="link-annotation">{{ link.annotation }}</span>{% endif %}
           </li>
         {% endfor %}
