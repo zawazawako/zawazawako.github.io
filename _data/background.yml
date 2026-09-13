@@ -42,3 +42,17 @@
   organization: "京都大学大学院 工学研究科 電気電子デジタル理工学専攻"
   unit: "時空間センシング分野"
   detail: "入学"
+
+- start_date: "2026-09"
+  display_date: "Sep. 2026"
+  kind: "internship"
+  label: "インターンシップ"
+  organization: "株式会社ソニー・インタラクティブエンタテインメント"
+  detail: "システムソフトウェア開発／夏季インターンシップ（1週間）"
+
+- start_date: "2026-09"
+  display_date: "Sep. 2026"
+  kind: "internship"
+  label: "インターンシップ"
+  organization: "京セラ株式会社"
+  detail: "スマートファクトリー推進業務／夏季インターンシップ（1週間）"
