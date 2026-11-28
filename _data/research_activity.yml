@@ -11,9 +11,8 @@
   display_venue: "APSIPA ASC 2026"
   location: "Courtyard by Marriott Bangkok Suvarnabhumi Airport, Bangkok, Thailand"
   category: "査読あり国際学会"
-  presentation: "口頭・ポスター"
-  status: "採択済・発表予定"
-  display_status: "発表予定"
+  presentation: "口頭"
+  status: "発表済"
   links:
     - label: "Conference"
       url: "https://apsipa2026.org/index.html"
