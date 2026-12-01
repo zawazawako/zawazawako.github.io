@@ -135,6 +135,7 @@ a:focus-visible {
 
 .external-links a::after,
 .activity-links a::after,
+.software-link::after,
 .affiliation-link::after {
   content: " ↗";
   font-size: 0.75em;
@@ -319,6 +320,10 @@ h3 {
   gap: var(--space-2) var(--space-4);
   margin-top: var(--space-2);
   font-size: 0.8125rem;
+}
+
+.software-developer {
+  margin-bottom: var(--space-2);
 }
 
 .background-meta {

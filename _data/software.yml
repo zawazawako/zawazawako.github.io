@@ -1,0 +1,8 @@
+developer: "Halican DSP"
+description: "ライブ演奏に最適化したElectronica向けソフトウェアを開発しています。"
+distribution_url: "https://zawazawako.github.io/halican-dsp/"
+products:
+  - name: "Stolon"
+    description: "デジタルクワイア"
+  - name: "Spora"
+    description: "グラニュラーエフェクター"
