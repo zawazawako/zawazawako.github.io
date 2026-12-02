@@ -1,5 +1,5 @@
 .agents/
 reference/
-
+.codex/
 *.md
 !README.md

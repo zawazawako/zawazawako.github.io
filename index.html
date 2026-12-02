@@ -132,14 +132,13 @@ layout: default
     <section id="software" aria-labelledby="software-heading">
       <h2 id="software-heading">Software</h2>
       {% assign software = site.data.software %}
-      <h3 class="software-developer" lang="en">{{ software.developer | escape }}</h3>
+      <h3 class="software-developer" lang="en"><a class="software-link" href="{{ software.distribution_url | escape }}">{{ software.developer | escape }}</a></h3>
       <p>{{ software.description | escape }}</p>
       <ul>
         {% for product in software.products %}
           <li><strong lang="en">{{ product.name | escape }}</strong>（{{ product.description | escape }}）</li>
         {% endfor %}
       </ul>
-      <p><a class="software-link" href="{{ software.distribution_url | escape }}"><span lang="en">{{ software.developer | escape }}</span> 配布ページ</a></p>
     </section>
 
     <section id="background" aria-labelledby="background-heading">
